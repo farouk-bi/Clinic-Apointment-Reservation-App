@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/time_slot_button"
+    style="@style/Widget.Material3.Button.OutlinedButton"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="4dp">
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/time_slot_button"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minWidth="96dp"
-        app:icon="@drawable/ic_delete"
-        app:iconGravity="end" />
-
-</LinearLayout>
+    android:layout_margin="4dp"
+    android:checkable="true"
+    android:textColor="@color/time_slot_selector"
+    app:backgroundTint="@color/time_slot_background_tint"
+    app:icon="@drawable/ic_delete" />

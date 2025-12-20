@@ -13,4 +13,6 @@ data class Appointment(
     val time: String = "",
     val status: String = "booked",
     val paymentStatus: String = "pending" // Added payment status
-)
+){
+    constructor() : this("", "", "", "", "", "", "", "", "booked", "pending")
+}

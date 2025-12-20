@@ -136,7 +136,13 @@ class BookingActivity : AppCompatActivity() {
     }
 
     private fun bookAppointment(paymentStatus: String) {
-        val patientId = auth.currentUser?.uid
+        val currentUser = auth.currentUser
+        if (currentUser == null) {
+            Toast.makeText(this, "Error: You are not signed in. Please sign in and try again.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val patientId = currentUser.uid
+
         if (patientId == null || doctorId == null || selectedTimeSlot == null || patientName == null || doctorSpecialization == null) {
             Toast.makeText(this, "Booking failed. Please try again.", Toast.LENGTH_SHORT).show()
             return

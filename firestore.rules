@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Allow reading doctor and patient lists
+    match /doctors/{doctorId} {
+      allow read: if request.auth != null;
+    }
+    match /patients/{patientId} {
+      allow read: if request.auth != null;
+    }
+
+    // Rules for the appointments collection
+    match /appointments/{appointmentId} {
+      // Patients can create their own appointments
+      allow create: if request.auth.uid == request.resource.data.patientId;
+
+      // Patients can read and cancel their own appointments
+      // Doctors can read any appointment associated with them
+      allow read: if request.auth.uid == resource.data.patientId || request.auth.uid == resource.data.doctorId;
+      
+      // Patients can delete their own appointments
+      allow delete: if request.auth.uid == resource.data.patientId;
+    }
+
+    // Doctors can manage their own availability
+    match /doctors/{doctorId}/availability/{date} {
+      allow read, write: if request.auth.uid == doctorId;
+    }
+  }
+}
